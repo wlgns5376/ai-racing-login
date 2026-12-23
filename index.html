@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>AI 레이싱 로그인</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:460px;margin:20vh auto;padding:0 20px;color:#1c2126}</style>
+<p id="m">AI 레이싱으로 돌아가는 중입니다…</p>
+<script>
+// 구글 로그인 결과를 정해진 게임 주소로만 넘긴다. 받을 주소를 요청에서 읽지 않는다
+const TO = 'https://ai-racing.apps.grok.bot/auth/google/callback';
+const q = new URLSearchParams(location.search), out = new URLSearchParams();
+for (const k of ['state', 'code', 'error']) if (q.has(k)) out.set(k, q.get(k));
+history.replaceState(null, '', location.pathname);
+if (out.has('state')) location.replace(TO + '?' + out);
+else document.getElementById('m').textContent = 'AI 레이싱의 구글 로그인에 쓰는 페이지입니다. 직접 열 필요가 없습니다.';
+</script>
+</html>
